@@ -1,19 +1,15 @@
 ;;; init.el --- Entry point -*- lexical-binding: t; -*-
+;;; Commentary:
 
-;; config. pré-loading
-;; aumenta o threshold de garbage collection para melhor inicialização
+;;; Code:
+
+;; 1. OPTIMIZATION: Performance tweaks for startup
 (setq gc-cons-threshold (* 50 1000 1000))
 (add-hook 'emacs-startup-hook
           (lambda () (setq gc-cons-threshold (* 2 1000 1000))))
 
-;; silecia warnings
-(setq native-comp-async-report-warnings-errors 'silent)
-
-;; insere "./.emacs.d/modules/" ao =load-path=
-(add-to-list 'load-path (expand-file-name "modules/" user-emacs-directory))
-
-;; Bootstrap ELPACA package manager
-(defvar elpaca-installer-version 0.8)
+;; 2. PACKAGE MANAGER: Bootstrap Elpaca first
+(defvar elpaca-installer-version 0.12) ; Updated to match current spec
 (defvar elpaca-directory (expand-file-name "elpaca/" user-emacs-directory))
 (defvar elpaca-builds-directory (expand-file-name "builds/" elpaca-directory))
 (defvar elpaca-repos-directory (expand-file-name "repos/" elpaca-directory))
@@ -22,7 +18,7 @@
                               :files (:defaults "elpaca-test.el")
                               :build (:not elpaca--activate-package)))
 (let* ((repo  (expand-file-name "elpaca/" elpaca-repos-directory))
-       (build (expand-file-name "elpaca/" elpaca-builds-directory))
+       (build (expand-file-name "builds/elpaca/" elpaca-directory)) ; Fixed path resolution
        (order (cdr elpaca-order))
        (default-directory repo))
   (add-to-list 'load-path (if (file-exists-p build) build repo))
@@ -54,35 +50,100 @@
 (add-hook 'after-init-hook #'elpaca-process-queues)
 (elpaca `(,@elpaca-order))
 
+;; Initialize use-package integration for Elpaca
 (elpaca elpaca-use-package
   (elpaca-use-package-mode))
 (setq use-package-always-ensure t)
 
-;; Config. ambiente básica ;;
+;; Block until Elpaca is ready before defining packages
+(elpaca-wait)
+
+;; 3. PACKAGES: Download and configure packages safely via Elpaca
+(use-package magit
+  :ensure t)
+
+(use-package transient
+  :ensure t)
+
 (use-package exec-path-from-shell
+  :ensure t
   :config (exec-path-from-shell-initialize))
 
+;; 4. PATH EXTRACTION: Configure paths for custom modules
+;; ONLY include the top level root modules folder. Do NOT sub-target journal or projects here.
+(add-to-list 'load-path (expand-file-name "modules/" user-emacs-directory))
 
-;; Config. sistema operacional ;;
+;; ESS (Emacs Speaks Statistics)
+(add-to-list 'load-path "~/.emacs.d/ess/ess-26.01.0/lisp")
+(load "ess-autoloads")
+(require 'ess-r-mode)
+
+;; 5. CUSTOM SCRIPTS: Your Git Auto-Save Functions
+(defvar magit-directories-to-save
+  '(
+    "~/org/"
+    "~/.emacs.d/"
+   )
+  "Lista de diretórios para serem salvos em git.")
+
+(defun my-magit-commit-projects-dir ()
+  "Automatically save, stage, and commit all changes inside `magit-directories-to-save'."
+  (interactive)
+  (let ((buffers (buffer-list)))
+    (dolist (buf buffers)
+      (with-current-buffer buf
+        (when (and buffer-file-name (stringp buffer-file-name))
+          (let ((expanded-file (expand-file-name buffer-file-name)))
+            (dolist (dir magit-directories-to-save)
+              (when (string-prefix-p (expand-file-name dir) expanded-file)
+                (save-buffer))))))))
+
+  (dolist (dir magit-directories-to-save)
+    (let ((default-directory (expand-file-name dir)))
+      (if (and (file-directory-p default-directory)
+               (magit-inside-git-dir-p))
+          (progn
+            (magit-stage-modified t)
+            (magit-call-git "commit" "-m" (format "Auto-commit: %s" (current-time-string)))
+            (message "Successfully committed repository: %s" dir))
+        (message "Skipped: %s is not a valid Git repository" dir)))))
+
+(global-set-key (kbd "C-c C-x c") #'my-magit-commit-projects-dir)
+
+(use-package rust-mode
+  :ensure t)
+
+(use-package ob-rust
+  :ensure t
+  :after org)
+
+(setenv "PATH" (concat (expand-file-name "~/.cargo/bin") ":" (getenv "PATH")))
+(add-to-list 'exec-path (expand-file-name "~/.cargo/bin"))
+
+;; 6. MODULE INITIALIZATION: Load custom modules
+(require 'my-ui)                      
+(require 'my-keybindings)
+(require 'my-org)
+(require 'my-completion)    
+(require 'my-help)          
+(require 'my-coding)        
+(require 'my-misc)          
+(require 'my-definitions)   
+
+;; publicação & imagem digital
+(setq nr/vault "~/study-vault/")
+(add-to-list 'load-path "~/study-vault/project-code/publishing/lisp")
+(require 'nr)
+
+(setq org-plot/gnuplot-program "gnuplot")
+(setq native-comp-async-report-warnings-errors 'silent)
+
+;; 7. SYSTEM CONFIG: Sane Defaults & Framework UI Hooks
 (when (eq system-type 'gnu/linux)
   (setq x-super-keysym 'meta))
 
 (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
-;; leitura dos módulos
-(require 'my-ui)            ;; UI config. (Doom, theme, modeline, fonts)
-(require 'my-org)           ;; org, org-journal, org-roam, org-roam-ui
-(require 'my-keybindings)   ;; all keybindings (now without general.el/SPC dependency)
-(require 'my-completion)    ;; vertico, orderless, consult, corfu, cape
-(require 'my-help)          ;; which-key, helpful, flycheck
-(require 'my-coding)        ;; sp-mode, lsp-ui, treesit-auto, projectile, consult-projectile, vterm
-(require 'my-misc)          ;; rainbow-delimiters, hl-todo, super-save
-
-;; módulos experimentais pessoais
-(require 'my-definitions)
-
-;; -*- begin outros -*-
-;; Config. =sane defaults=
 (setq-default
   indent-tabs-mode nil
   tab-width 4
@@ -91,37 +152,50 @@
   require-final-newline t
   sentence-end-double-space nil
   delete-by-moving-to-trash t)
-(global-auto-revert-mode 1)   ; reload files changed on disk
-(delete-selection-mode 1)     ; typing replaces selected region
+
+(global-auto-revert-mode 1)   
+(delete-selection-mode 1)     
 (show-paren-mode 1)
 
-;; Backup/ higiene de lockfile
 (setq
   make-backup-files nil
   auto-save-default nil
   create-lockfiles nil)
 
-;; Arquivos recentes
 (recentf-mode 1)
 (setq recentf-max-saved-items 50)
 
-;; Display para line numbers
 (global-display-line-numbers-mode 1)
-;; Disable in certain modes:
 (dolist (mode '(org-mode-hook term-mode-hook vterm-mode-hook))
   (add-hook mode (lambda () (display-line-numbers-mode 0))))
 
-;; História persistente
 (savehist-mode 1)
 (setq history-length 100)
-
-;; Gerenciamento de janelas
 (winner-mode 1)
 
-;; -*- end outros -*-
-
-;; Custom file
+;; 8. LOCAL OVERRIDES
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (when (file-exists-p custom-file) (load custom-file))
 
+;; Set the default interpreter command for Org Babel
+(setq org-babel-python-command "python3.14")
+
+;; Set the interactive REPL shell interpreter to match
+(setq python-shell-interpreter "python3.14")
+
+(use-package aio
+  :ensure t)
+
+;; Set default margin widths (in character columns)
+(setq-default left-margin-width 1
+              right-margin-width 1)
+
+
+
+
+;; Apply immediately to the current window
+(set-window-buffer nil (current-buffer))
+
+
 ;;; init.el ends here
+

@@ -1,0 +1,15 @@
+;;; activities.el --- Ponto de entrada para o módulo de atividades -*- lexical-binding: t; -*-
+;;; Commentary:
+
+(let ((dir (file-name-directory (or load-file-name buffer-file-name))))
+  (add-to-list 'load-path (expand-file-name "activities" dir)))
+
+(require 'activities-config)
+(require 'activities-types)
+(require 'activities-lib)
+(require 'activities-engine)
+
+(message "Módulo Activities carregado. Use M-x activities-new-activity")
+
+(provide 'activities)
+;;; activities.el ends here

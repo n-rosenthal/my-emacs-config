@@ -1,0 +1,842 @@
+% Created 2026-03-25 qua 22:15
+% Intended LaTeX compiler: xelatex
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\author{Your Name}
+\date{2026-03-25}
+\title{Emacs Keybindings Reference}
+\hypersetup{
+ pdfauthor={Your Name},
+ pdftitle={Emacs Keybindings Reference},
+ pdfkeywords={},
+ pdfsubject={Full keybindings reference: custom (SPC leader), Evil, Org, and package defaults},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\setcounter{tocdepth}{3}
+\tableofcontents
+
+\section{Overview}
+\label{sec:org1e3dee6}
+
+This document consolidates all keybindings in use:
+
+\begin{enumerate}
+\item \textbf{Custom leader bindings} defined in \texttt{my-keybindings.el} via \texttt{general.el}
+\item \textbf{Evil-mode} default bindings
+\item \textbf{Emacs built-in} default bindings (active even inside Evil)
+\item \textbf{Org-mode} default bindings
+\item \textbf{Package-specific} bindings (Consult, Projectile, Magit, etc.)
+\end{enumerate}
+
+The leader key is \texttt{SPC} in Normal/Visual/Insert/Emacs states and \texttt{C-SPC} globally.
+
+\begin{quote}
+Tip: Use \texttt{SPC h k} (\texttt{helpful-key}) to look up what any key does interactively.
+\end{quote}
+\section{Custom Leader Keybindings (SPC)}
+\label{sec:org49ddbe8}
+
+Defined in \texttt{my-keybindings.el} using \href{https://github.com/noctuid/general.el}{general.el}.
+\subsection{Buffers (b)}
+\label{sec:org4281079}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC b b} & \texttt{switch-to-buffer} & Switch to an open buffer\\
+\texttt{SPC b d} & \texttt{kill-current-buffer} & Kill (close) the current buffer\\
+\texttt{SPC b l} & \texttt{ibuffer} & Open ibuffer list\\
+\end{tabular}
+\end{center}
+\subsection{Files (f)}
+\label{sec:org3371511}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC f f} & \texttt{find-file} & Open file picker\\
+\texttt{SPC f r} & \texttt{recentf-open-files} & Open a recently visited file\\
+\texttt{SPC f s} & \texttt{save-buffer} & Save current buffer\\
+\end{tabular}
+\end{center}
+\subsection{Windows (w)}
+\label{sec:orgb6d2d5b}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC w v} & \texttt{split-window-right} & Split window vertically →\\
+\texttt{SPC w s} & \texttt{split-window-below} & Split window horizontally↓\\
+\texttt{SPC w d} & \texttt{delete-window} & Delete current window\\
+\texttt{SPC w o} & \texttt{delete-other-windows} & Maximise current window\\
+\texttt{SPC w h} & \texttt{windmove-left} & Focus window to the left\\
+\texttt{SPC w l} & \texttt{windmove-right} & Focus window to the right\\
+\texttt{SPC w j} & \texttt{windmove-down} & Focus window below\\
+\texttt{SPC w k} & \texttt{windmove-up} & Focus window above\\
+\end{tabular}
+\end{center}
+\subsection{Org (o)}
+\label{sec:orgb7d4436}
+
+\subsubsection{Core Org}
+\label{sec:org4fe4f17}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC o a} & \texttt{org-agenda} & Open the Org agenda\\
+\texttt{SPC o c} & \texttt{org-capture} & Open capture dispatcher\\
+\texttt{SPC o j} & \texttt{org-journal-new-entry} & New journal entry\\
+\end{tabular}
+\end{center}
+\subsubsection{Daily Log (od)}
+\label{sec:orgaa9175d}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command / Action & Description\\
+\hline
+\texttt{SPC o d d} & \texttt{my/open-today} & Open today's daily file\\
+\texttt{SPC o d w} & \texttt{org-capture} template \texttt{"dw"} & Capture a work block\\
+\texttt{SPC o d h} & \texttt{org-capture} template \texttt{"dh"} & Capture a habit entry\\
+\texttt{SPC o d n} & \texttt{org-capture} template \texttt{"dn"} & Capture a quick note\\
+\end{tabular}
+\end{center}
+\subsubsection{Org-roam (or)}
+\label{sec:orgc4ce01c}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC o r f} & \texttt{org-roam-node-find} & Find or create a roam node\\
+\texttt{SPC o r i} & \texttt{org-roam-node-insert} & Insert a link to a node\\
+\texttt{SPC o r c} & \texttt{org-roam-capture} & Capture into roam\\
+\texttt{SPC o r b} & \texttt{org-roam-buffer-toggle} & Toggle backlinks buffer\\
+\texttt{SPC o r d} & \texttt{org-roam-dailies-goto-today} & Open today's roam daily\\
+\end{tabular}
+\end{center}
+\subsection{Search (s)}
+\label{sec:org2150f4d}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC s s} & \texttt{consult-line} & Search lines in current buffer\\
+\texttt{SPC s f} & \texttt{consult-find} & Find file by name\\
+\texttt{SPC s g} & \texttt{consult-grep} & Grep across project\\
+\texttt{SPC s r} & \texttt{consult-ripgrep} & Ripgrep across project\\
+\end{tabular}
+\end{center}
+\subsection{Projects (p)}
+\label{sec:org239d14b}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC p p} & \texttt{projectile-switch-project} & Switch to a project\\
+\texttt{SPC p f} & \texttt{consult-projectile-find-file} & Find file in project\\
+\texttt{SPC p s} & \texttt{consult-projectile} & Search project\\
+\end{tabular}
+\end{center}
+\subsection{Toggle (t)}
+\label{sec:org6d06199}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC t t} & \texttt{consult-theme} & Switch colour theme\\
+\texttt{SPC t l} & \texttt{display-line-numbers-mode} & Toggle line numbers\\
+\texttt{SPC t w} & \texttt{visual-line-mode} & Toggle word wrap\\
+\texttt{SPC t f} & \texttt{flycheck-mode} & Toggle Flycheck linting\\
+\end{tabular}
+\end{center}
+\subsection{Help (h)}
+\label{sec:org0dc0c30}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC h f} & \texttt{helpful-callable} & Describe a function/macro\\
+\texttt{SPC h v} & \texttt{helpful-variable} & Describe a variable\\
+\texttt{SPC h k} & \texttt{helpful-key} & Describe a keybinding\\
+\texttt{SPC h m} & \texttt{describe-mode} & Describe the current major mode\\
+\end{tabular}
+\end{center}
+\subsection{Quit (q)}
+\label{sec:org50bb84a}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{SPC q q} & \texttt{save-buffers-kill-terminal} & Save all and quit\\
+\end{tabular}
+\end{center}
+\section{Evil Mode Defaults}
+\label{sec:org2dc2f2e}
+
+Only the most useful bindings are listed. For a complete reference see \texttt{:help index} in Vim or the \href{https://github.com/emacs-evil/evil}{evil-mode} documentation.
+\subsection{Normal Mode}
+\label{sec:org4b21ab0}
+
+\subsubsection{Motion}
+\label{sec:org67a3e42}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{h j k l} & Character/line movement\\
+\texttt{w b e} & Word forward / back / end\\
+\texttt{W B E} & WORD (whitespace-delimited)\\
+\texttt{0 \textasciicircum{} \$} & Line start / first non-ws / end\\
+\texttt{g g} & Go to beginning of buffer\\
+\texttt{G} & Go to end of buffer\\
+\texttt{\{ \}} & Previous / next blank line\\
+\texttt{\%} & Jump to matching delimiter\\
+\texttt{f F t T} & Find character forward/back\\
+\texttt{; ,} & Repeat / reverse last f/t\\
+\texttt{C-u C-d} & Scroll half-page up / down\\
+\texttt{z t z z z b} & Scroll current line to top / middle / bottom\\
+\texttt{H M L} & Jump to top / middle / bottom of visible window\\
+\texttt{* \#} & Search word under cursor fwd/bwd\\
+\texttt{/ ?} & Search forward / backward\\
+\texttt{n N} & Next / previous search match\\
+\end{tabular}
+\end{center}
+\subsubsection{Editing}
+\label{sec:orgab133c1}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{i a} & Insert before / after cursor\\
+\texttt{I A} & Insert at line start / end\\
+\texttt{o O} & Open line below / above\\
+\texttt{r} & Replace single character\\
+\texttt{x X} & Delete char forward / backward\\
+\texttt{d d} & Delete (cut) line\\
+\texttt{D} & Delete to end of line\\
+\texttt{c c} & Change (delete + insert) line\\
+\texttt{C} & Change to end of line\\
+\texttt{y y} & Yank (copy) line\\
+\texttt{Y} & Yank to end of line\\
+\texttt{p P} & Paste after / before cursor\\
+\texttt{u C-r} & Undo / redo\\
+\textasciitilde{}. \textasciitilde{} & Repeat last change\\
+\texttt{> < ==} & Indent right / left / auto-indent\\
+\texttt{g c c} & Comment / uncomment line (evil-nerd-commenter)\\
+\texttt{g c} & Comment region (visual)\\
+\end{tabular}
+\end{center}
+\subsubsection{Text Objects (used with operators \texttt{d c y v})}
+\label{sec:org7c89e1e}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Object\\
+\hline
+\texttt{i w} & Inner word\\
+\texttt{a w} & A word (with surrounding space)\\
+\texttt{i s} & Inner sentence\\
+\texttt{i p} & Inner paragraph\\
+\texttt{i "} & Inside double quotes\\
+\texttt{a "} & Around double quotes\\
+\texttt{i (} \texttt{i )} & Inside parentheses\\
+\texttt{i \{} & Inside braces\\
+\texttt{i [} & Inside brackets\\
+\texttt{i t} & Inside XML/HTML tag\\
+\end{tabular}
+\end{center}
+\subsection{Insert Mode}
+\label{sec:org8b7a0bc}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{ESC} & Return to Normal mode\\
+\texttt{C-[} & Return to Normal mode (terminal)\\
+\texttt{C-o} & Execute one Normal-mode command\\
+\texttt{C-r "} & Paste from default register\\
+\texttt{C-r =} & Paste expression result\\
+\texttt{C-n C-p} & Next / previous completion item\\
+\texttt{C-w} & Delete word backward\\
+\texttt{C-u} & Delete to line start\\
+\end{tabular}
+\end{center}
+\subsection{Visual Mode}
+\label{sec:org6ec7e3a}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{v} & Character-wise visual\\
+\texttt{V} & Line-wise visual\\
+\texttt{C-v} & Block visual\\
+\texttt{o} & Move to other end of selection\\
+\texttt{g c} & Comment selection (evil-nerd-commenter)\\
+\texttt{>} \texttt{<} & Indent / de-indent selection\\
+\texttt{y} & Yank selection\\
+\texttt{d} & Delete selection\\
+\end{tabular}
+\end{center}
+\subsection{Ex Commands}
+\label{sec:org1cc24dd}
+
+\begin{center}
+\begin{tabular}{ll}
+Command & Action\\
+\hline
+\texttt{:w} & Save file\\
+\texttt{:q} & Quit window\\
+\texttt{:wq} / \texttt{:x} & Save and quit\\
+\texttt{:q!} & Quit without saving\\
+\texttt{:e <file>} & Open file\\
+\texttt{:vs} / \texttt{:sp} & Vertical / horizontal split\\
+\texttt{:b <name>} & Switch buffer\\
+\texttt{:bd} & Kill buffer\\
+\texttt{:\%s/old/new/g} & Global search and replace\\
+\texttt{:g/pattern/d} & Delete all lines matching pattern\\
+\texttt{:set number} & Enable line numbers\\
+\texttt{:noh} & Clear search highlight\\
+\end{tabular}
+\end{center}
+\section{Emacs Built-in Defaults}
+\label{sec:org7c6695f}
+
+These are always available, even in Evil modes (they live in the \texttt{emacs} state or are prefixed with \texttt{C-}).
+\subsection{Universal Navigation}
+\label{sec:orgfb8cbd2}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-x C-f} & \texttt{find-file} & Open / create file\\
+\texttt{C-x b} & \texttt{switch-to-buffer} & Switch buffer\\
+\texttt{C-x C-b} & \texttt{list-buffers} & List open buffers\\
+\texttt{C-x k} & \texttt{kill-buffer} & Kill a buffer\\
+\texttt{C-x C-s} & \texttt{save-buffer} & Save current buffer\\
+\texttt{C-x C-w} & \texttt{write-file} & Save as (new filename)\\
+\texttt{C-x C-c} & \texttt{save-buffers-kill-terminal} & Save all and quit\\
+\texttt{M-x} & \texttt{execute-extended-command} & Run any command by name\\
+\texttt{C-g} & \texttt{keyboard-quit} & Cancel current operation\\
+\end{tabular}
+\end{center}
+\subsection{Editing}
+\label{sec:org3f8925c}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-SPC} & \texttt{set-mark-command} & Set / activate mark\\
+\texttt{C-w} & \texttt{kill-region} & Cut region\\
+\texttt{M-w} & \texttt{kill-ring-save} & Copy region\\
+\texttt{C-y} & \texttt{yank} & Paste (yank)\\
+\texttt{M-y} & \texttt{yank-pop} & Cycle through kill ring\\
+\texttt{C-/} / \texttt{C-\_} & \texttt{undo} & Undo\\
+\texttt{C-x u} & \texttt{undo} & Undo (alternate)\\
+\texttt{C-x C-u} & \texttt{upcase-region} & UPCASE region\\
+\texttt{C-x C-l} & \texttt{downcase-region} & downcase region\\
+\texttt{M-u M-l M-c} & (up/down/cap) word & Case operations on word\\
+\texttt{M-;} & \texttt{comment-dwim} & Comment/uncomment\\
+\texttt{C-x h} & \texttt{mark-whole-buffer} & Select entire buffer\\
+\texttt{M-/} & \texttt{dabbrev-expand} & Dynamic abbreviation expand\\
+\end{tabular}
+\end{center}
+\subsection{Search and Replace}
+\label{sec:org04061e6}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-s} & \texttt{isearch-forward} & Incremental search forward\\
+\texttt{C-r} & \texttt{isearch-backward} & Incremental search backward\\
+\texttt{C-M-s} & \texttt{isearch-forward-regexp} & Regexp search forward\\
+\texttt{M-\%} & \texttt{query-replace} & Interactive replace\\
+\texttt{C-M-\%} & \texttt{query-replace-regexp} & Interactive regexp replace\\
+\texttt{M-s o} & \texttt{occur} & Show all matches in a buffer\\
+\end{tabular}
+\end{center}
+\subsection{Buffers and Windows}
+\label{sec:org9a83b50}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-x 2} & \texttt{split-window-below} & Split horizontally\\
+\texttt{C-x 3} & \texttt{split-window-right} & Split vertically\\
+\texttt{C-x 0} & \texttt{delete-window} & Delete current window\\
+\texttt{C-x 1} & \texttt{delete-other-windows} & Delete all other windows\\
+\texttt{C-x o} & \texttt{other-window} & Focus next window\\
+\texttt{C-x +} & \texttt{balance-windows} & Equalise window sizes\\
+\texttt{C-x \textasciicircum{}} & \texttt{enlarge-window} & Increase window height\\
+\texttt{C-x \}} & \texttt{enlarge-window-horizontally} & Increase window width\\
+\end{tabular}
+\end{center}
+\subsection{Help System}
+\label{sec:org272113a}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-h f} & \texttt{describe-function} & Describe function\\
+\texttt{C-h v} & \texttt{describe-variable} & Describe variable\\
+\texttt{C-h k} & \texttt{describe-key} & Describe a key\\
+\texttt{C-h m} & \texttt{describe-mode} & Describe current mode\\
+\texttt{C-h b} & \texttt{describe-bindings} & List all bindings in buffer\\
+\texttt{C-h a} & \texttt{apropos-command} & Apropos command search\\
+\texttt{C-h i} & \texttt{info} & Open Info documentation\\
+\texttt{C-h C-h} & \texttt{help-for-help} & Help about the help system\\
+\end{tabular}
+\end{center}
+\section{Org-mode Defaults}
+\label{sec:org66e8d9c}
+
+These are available in \texttt{org-mode} buffers. In Evil, most require \texttt{C-c} prefix or are accessible from the Normal state.
+\subsection{Structure and Visibility}
+\label{sec:orgfe697c9}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{TAB} & \texttt{org-cycle} & Cycle visibility on heading\\
+\texttt{S-TAB} & \texttt{org-global-cycle} & Cycle visibility globally\\
+\texttt{C-c C-n} & \texttt{org-next-visible-heading} & Next heading\\
+\texttt{C-c C-p} & \texttt{org-previous-visible-heading} & Previous heading\\
+\texttt{C-c C-f} & \texttt{org-forward-heading-same-level} & Next same-level heading\\
+\texttt{C-c C-b} & \texttt{org-backward-heading-same-level} & Previous same-level heading\\
+\texttt{C-c C-u} & \texttt{outline-up-heading} & Parent heading\\
+\texttt{C-c C-j} & \texttt{org-goto} & Jump to heading in buffer\\
+\texttt{M-h} & \texttt{org-mark-subtree} & Mark current subtree\\
+\end{tabular}
+\end{center}
+\subsection{Motion}
+\label{sec:orga05a7b9}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c C-n} & \texttt{org-next-visible-heading} & Move to next heading\\
+\texttt{C-c C-p} & \texttt{org-previous-visible-heading} & Move to prev heading\\
+\texttt{M-\{ M-\}} & Paragraph navigation & Move between elements\\
+\end{tabular}
+\end{center}
+\subsection{Editing}
+\label{sec:org021089a}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{M-RET} & \texttt{org-insert-heading} & Insert new heading at current level\\
+\texttt{C-RET} & \texttt{org-insert-heading-respect-content} & Insert heading after subtree\\
+\texttt{M-S-RET} & \texttt{org-insert-todo-heading} & Insert TODO heading\\
+\texttt{M-LEFT M-RIGHT} & \texttt{org-promote/demote-subtree} & Promote / demote subtree\\
+\texttt{M-UP M-DOWN} & \texttt{org-move-subtree-up/down} & Move subtree up / down\\
+\texttt{C-c *} & \texttt{org-toggle-heading} & Convert line to/from heading\\
+\texttt{C-c C-w} & \texttt{org-refile} & Refile subtree to another file\\
+\texttt{C-c C-x C-w} & \texttt{org-cut-subtree} & Cut subtree\\
+\texttt{C-c C-x M-w} & \texttt{org-copy-subtree} & Copy subtree\\
+\end{tabular}
+\end{center}
+\subsection{{\bfseries\sffamily TODO} and Scheduling}
+\label{sec:org6f6f72c}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c C-t} & \texttt{org-todo} & Cycle TODO state\\
+\texttt{S-LEFT/RIGHT} & (state change) & Cycle TODO state (Shift + arrow)\\
+\texttt{C-c C-d} & \texttt{org-deadline} & Set a deadline\\
+\texttt{C-c C-s} & \texttt{org-schedule} & Schedule an item\\
+\texttt{C-c ,} & \texttt{org-priority} & Set priority [A/B/C]\\
+\texttt{C-c C-x C-a} & \texttt{org-archive-subtree} & Archive subtree to archive file\\
+\texttt{C-c C-x a} & \texttt{org-toggle-archive-tag} & Add/remove :ARCHIVE: tag\\
+\texttt{C-c /} & \texttt{org-sparse-tree} & Create sparse tree by criteria\\
+\end{tabular}
+\end{center}
+\subsection{Links}
+\label{sec:org379fac3}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c C-l} & \texttt{org-insert-link} & Insert / edit a link\\
+\texttt{C-c C-o} & \texttt{org-open-at-point} & Open link or date at cursor\\
+\texttt{C-c \&} & (follow back) & Return from followed link\\
+\texttt{C-c C-x C-n} & \texttt{org-next-link} & Go to next link\\
+\texttt{C-c C-x C-p} & \texttt{org-previous-link} & Go to previous link\\
+\end{tabular}
+\end{center}
+\subsection{Tables}
+\label{sec:org3c54bb4}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{TAB} & \texttt{org-table-next-field} & Move to next cell (or create)\\
+\texttt{S-TAB} & \texttt{org-table-previous-field} & Move to previous cell\\
+\texttt{RET} & \texttt{org-table-next-row} & Move to next row\\
+\texttt{C-c C-c} & \texttt{org-table-align} & Realign table\\
+\texttt{M-LEFT/RIGHT} & \texttt{org-table-move-column} & Move column\\
+\texttt{M-UP/DOWN} & \texttt{org-table-move-row} & Move row\\
+\texttt{M-S-LEFT} & \texttt{org-table-delete-column} & Delete column\\
+\texttt{M-S-RIGHT} & \texttt{org-table-insert-column} & Insert column\\
+\texttt{M-S-UP} & \texttt{org-table-delete-row} & Delete row\\
+\texttt{M-S-DOWN} & \texttt{org-table-insert-row} & Insert row\\
+\texttt{C-c -} & \texttt{org-table-insert-hline} & Insert horizontal separator\\
+\texttt{C-c \textasciicircum{}} & \texttt{org-table-sort-lines} & Sort table rows\\
+\texttt{C-c C-e} & \texttt{org-export-dispatch} & Export (e.g. to HTML, PDF)\\
+\end{tabular}
+\end{center}
+\subsection{Clock and Time}
+\label{sec:org90adf8e}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c C-x C-i} & \texttt{org-clock-in} & Clock in to current heading\\
+\texttt{C-c C-x C-o} & \texttt{org-clock-out} & Clock out\\
+\texttt{C-c C-x C-r} & \texttt{org-clock-report} & Insert clock report\\
+\texttt{C-c C-x C-e} & \texttt{org-clock-modify-effort-estimate} & Modify effort\\
+\texttt{C-c C-y} & \texttt{org-evaluate-time-range} & Compute time difference\\
+\end{tabular}
+\end{center}
+\subsection{Agenda}
+\label{sec:orgac0fef5}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c a} & \texttt{org-agenda} & Open agenda dispatcher\\
+\texttt{C-c a a} & (agenda view) & Weekly/daily agenda\\
+\texttt{C-c a t} & (global TODO) & Global TODO list\\
+\texttt{C-c a m} & (match) & Match tags/props\\
+\end{tabular}
+\end{center}
+
+\textbf{Inside the agenda buffer:}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{f b} & Forward / back one day/week\\
+\texttt{n p} & Next / previous item\\
+\texttt{t} & Cycle TODO state of item\\
+\texttt{s} & Schedule item\\
+\texttt{d} & Set deadline\\
+\texttt{r} & Rebuild agenda\\
+\texttt{x} & Archive item\\
+\texttt{q} & Quit agenda\\
+\end{tabular}
+\end{center}
+\section{Package Defaults}
+\label{sec:org68c29ca}
+
+\subsection{Consult}
+\label{sec:orge45cc2c}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{M-g g} & \texttt{consult-goto-line} & Go to line\\
+\texttt{M-g o} & \texttt{consult-outline} & Jump to heading (outline)\\
+\texttt{M-g m} & \texttt{consult-mark} & Jump to mark\\
+\texttt{M-g i} & \texttt{consult-imenu} & Jump to imenu item\\
+\texttt{M-s l} & \texttt{consult-line} & Live line search in buffer\\
+\texttt{M-s r} & \texttt{consult-ripgrep} & Live ripgrep\\
+\texttt{C-x b} & \texttt{consult-buffer} & Enhanced buffer switcher\\
+\texttt{M-y} & \texttt{consult-yank-pop} & Kill ring browser\\
+\end{tabular}
+\end{center}
+\subsection{Embark}
+\label{sec:org68fc14e}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-.} & \texttt{embark-act} & Act on thing at point / selection\\
+\texttt{C-;} & \texttt{embark-dwim} & Default action\\
+\texttt{C-h B} & \texttt{embark-bindings} & Show bindings for context\\
+\end{tabular}
+\end{center}
+\subsection{Vertico / Orderless}
+\label{sec:org9cb042f}
+
+These are primarily active inside minibuffer completion.
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{C-n C-p} & Next / previous candidate\\
+\texttt{RET} & Confirm selection\\
+\texttt{TAB} & Complete to common prefix\\
+\texttt{M-RET} & Use input as-is (force exact match)\\
+\texttt{C-SPC} & Toggle candidate marking (with \texttt{embark})\\
+\end{tabular}
+\end{center}
+\subsection{Projectile}
+\label{sec:org7345358}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c p p} & \texttt{projectile-switch-project} & Switch project\\
+\texttt{C-c p f} & \texttt{projectile-find-file} & Find file in project\\
+\texttt{C-c p s r} & \texttt{projectile-ripgrep} & Ripgrep in project\\
+\texttt{C-c p b} & \texttt{projectile-switch-to-buffer} & Switch buffer in project\\
+\texttt{C-c p k} & \texttt{projectile-kill-buffers} & Kill all project buffers\\
+\texttt{C-c p c} & \texttt{projectile-compile-project} & Compile project\\
+\texttt{C-c p r} & \texttt{projectile-replace} & Replace in project\\
+\texttt{C-c p D} & \texttt{projectile-dired} & Open project root in Dired\\
+\end{tabular}
+\end{center}
+\subsection{Flycheck}
+\label{sec:org9de3cbf}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c ! n} & \texttt{flycheck-next-error} & Next error\\
+\texttt{C-c ! p} & \texttt{flycheck-previous-error} & Previous error\\
+\texttt{C-c ! l} & \texttt{flycheck-list-errors} & List all errors in buffer\\
+\texttt{C-c ! v} & \texttt{flycheck-verify-setup} & Verify checker configuration\\
+\texttt{C-c ! ?} & \texttt{flycheck-describe-checker} & Describe active checker\\
+\end{tabular}
+\end{center}
+\subsection{Magit}
+\label{sec:org97bb24b}
+
+Magit is not yet wired into the leader map
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-x g} & \texttt{magit-status} & Open Magit status (entry point)\\
+\texttt{C-x M-g} & \texttt{magit-dispatch} & Magit command dispatcher\\
+\end{tabular}
+\end{center}
+
+\textbf{Inside the Magit status buffer:}
+
+\begin{center}
+\begin{tabular}{ll}
+Key & Action\\
+\hline
+\texttt{s u} & Stage / unstage file or hunk\\
+\texttt{c c} & Commit with message\\
+\texttt{P p} & Push to upstream\\
+\texttt{F p} & Pull from upstream\\
+\texttt{b b} & Checkout branch\\
+\texttt{b c} & Create and checkout new branch\\
+\texttt{l l} & Open git log\\
+\texttt{d d} & Diff working tree\\
+\texttt{z z} & Stash changes\\
+\texttt{z p} & Pop stash\\
+\texttt{q} & Quit / bury Magit buffer\\
+\end{tabular}
+\end{center}
+\subsection{Org-roam}
+\label{sec:org8b8bd04}
+
+Default bindings (before being overridden by the leader map):
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c n f} & \texttt{org-roam-node-find} & Find node\\
+\texttt{C-c n i} & \texttt{org-roam-node-insert} & Insert link\\
+\texttt{C-c n c} & \texttt{org-roam-capture} & Capture\\
+\texttt{C-c n b} & \texttt{org-roam-buffer-toggle} & Toggle backlinks\\
+\texttt{C-c n d t} & \texttt{org-roam-dailies-goto-today} & Today's daily\\
+\texttt{C-c n d y} & \texttt{org-roam-dailies-goto-yesterday} & Yesterday's daily\\
+\texttt{C-c n d d} & \texttt{org-roam-dailies-goto-date} & Choose a date\\
+\end{tabular}
+\end{center}
+\subsection{Org-journal}
+\label{sec:org2744deb}
+
+\begin{center}
+\begin{tabular}{lll}
+Key & Command & Description\\
+\hline
+\texttt{C-c C-j} & \texttt{org-journal-new-entry} & New journal entry\\
+\texttt{C-c C-s} & \texttt{org-journal-search} & Search journal\\
+\texttt{C-c C-f} & \texttt{org-journal-next-entry} & Go to next entry file\\
+\texttt{C-c C-b} & \texttt{org-journal-previous-entry} & Go to previous entry file\\
+\end{tabular}
+\end{center}
+
+\begin{verbatim}
+(my/leader-keys
+  "g"   '(:ignore t :which-key "git")
+  "gg"  '(magit-status       :which-key "status")
+  "gl"  '(magit-log-current  :which-key "log")
+  "gb"  '(magit-blame        :which-key "blame")
+  "gd"  '(magit-diff-buffer-file :which-key "diff file")
+  "gf"  '(magit-find-file    :which-key "find at rev")
+  "gB"  '(consult-git-grep   :which-key "grep")
+  "gc"  '(magit-clone        :which-key "clone"))
+\end{verbatim}
+\subsection{Additional Buffer Commands}
+\label{sec:orgeca3398}
+
+\begin{center}
+\begin{tabular}{lll}
+Suggested key & Command & Reason\\
+\hline
+\texttt{SPC b n} & \texttt{next-buffer} & Quick navigation without the picker\\
+\texttt{SPC b p} & \texttt{previous-buffer} & Symmetric with \texttt{n}\\
+\texttt{SPC b r} & \texttt{revert-buffer} & Reload file from disk (useful with git)\\
+\texttt{SPC b s} & \texttt{scratch-buffer} & Jump to \texttt{*scratch*}\\
+\texttt{SPC b R} & \texttt{rename-buffer} & Rename current buffer\\
+\end{tabular}
+\end{center}
+
+\begin{verbatim}
+(my/leader-keys
+  "bn"  '(next-buffer        :which-key "next")
+  "bp"  '(previous-buffer    :which-key "previous")
+  "br"  '(revert-buffer      :which-key "revert")
+  "bs"  '(scratch-buffer     :which-key "scratch")
+  "bR"  '(rename-buffer      :which-key "rename"))
+\end{verbatim}
+\subsection{Missing Window Management}
+\label{sec:org3622d37}
+
+\begin{center}
+\begin{tabular}{lll}
+Suggested key & Command & Reason\\
+\hline
+\texttt{SPC w =} & \texttt{balance-windows} & Equalise all window sizes at once\\
+\texttt{SPC w r} & \texttt{winner-redo} & Redo window layout (requires \texttt{winner-mode})\\
+\texttt{SPC w u} & \texttt{winner-undo} & Undo window layout\\
+\texttt{SPC w m} & \texttt{maximize-window} & Temporarily maximise window\\
+\end{tabular}
+\end{center}
+
+\begin{verbatim}
+(winner-mode 1) ; add to init.el if not already there
+
+(my/leader-keys
+  "w="  '(balance-windows :which-key "balance")
+  "wu"  '(winner-undo     :which-key "undo layout")
+  "wr"  '(winner-redo     :which-key "redo layout"))
+\end{verbatim}
+\subsection{LSP Prefix}
+\label{sec:org5e9a57c}
+
+If you use \texttt{lsp-mode} or \texttt{eglot}, a dedicated prefix saves a lot of \texttt{C-c l} typing:
+
+\begin{verbatim}
+(my/leader-keys
+  "l"   '(:ignore t :which-key "lsp")
+  "lf"  '(lsp-format-buffer         :which-key "format")
+  "lr"  '(lsp-rename                :which-key "rename")
+  "la"  '(lsp-execute-code-action   :which-key "code action")
+  "ld"  '(lsp-find-definition       :which-key "definition")
+  "lD"  '(lsp-find-references       :which-key "references")
+  "li"  '(lsp-find-implementation   :which-key "implementation")
+  "le"  '(flycheck-list-errors      :which-key "errors")
+  "ls"  '(lsp-ui-doc-show           :which-key "doc"))
+\end{verbatim}
+\subsection{Note-taking Quick Access}
+\label{sec:org7870421}
+
+Your \texttt{SPC o r} roam bindings are good, but a \texttt{SPC n} shorthand for the most-used note commands reduces keystrokes in a note-heavy workflow:
+
+\begin{verbatim}
+(my/leader-keys
+  "n"   '(:ignore t :which-key "notes")
+  "nf"  '(org-roam-node-find    :which-key "find")
+  "ni"  '(org-roam-node-insert  :which-key "insert link")
+  "nd"  '(org-roam-dailies-goto-today :which-key "today")
+  "nt"  '(org-roam-tag-add      :which-key "add tag"))
+\end{verbatim}
+\subsection{Suggested Complete Additions}
+\label{sec:org1c7634c}
+
+Summary of all new bindings suggested above:
+
+\begin{verbatim}
+;;; === Suggested additions to my-keybindings.el ===
+
+(my/leader-keys
+  ;; Buffers (extend existing)
+  "bn"  '(next-buffer        :which-key "next")
+  "bp"  '(previous-buffer    :which-key "previous")
+  "br"  '(revert-buffer      :which-key "revert")
+  "bs"  '(scratch-buffer     :which-key "scratch")
+  "bR"  '(rename-buffer      :which-key "rename")
+
+  ;; Git (new prefix)
+  "g"   '(:ignore t          :which-key "git")
+  "gg"  '(magit-status       :which-key "status")
+  "gl"  '(magit-log-current  :which-key "log")
+  "gb"  '(magit-blame        :which-key "blame")
+  "gd"  '(magit-diff-buffer-file :which-key "diff file")
+  "gB"  '(consult-git-grep   :which-key "grep")
+
+  ;; Windows (extend existing)
+  "w="  '(balance-windows    :which-key "balance")
+  "wu"  '(winner-undo        :which-key "undo layout")
+  "wr"  '(winner-redo        :which-key "redo layout")
+
+  ;; LSP (new prefix)
+  "l"   '(:ignore t          :which-key "lsp")
+  "lf"  '(lsp-format-buffer  :which-key "format")
+  "lr"  '(lsp-rename         :which-key "rename")
+  "la"  '(lsp-execute-code-action :which-key "code action")
+  "ld"  '(lsp-find-definition :which-key "definition")
+  "lD"  '(lsp-find-references :which-key "references")
+  "le"  '(flycheck-list-errors :which-key "errors")
+
+  ;; Notes shorthand (new prefix, mirrors SPC o r)
+  "n"   '(:ignore t          :which-key "notes")
+  "nf"  '(org-roam-node-find :which-key "find")
+  "ni"  '(org-roam-node-insert :which-key "insert")
+  "nd"  '(org-roam-dailies-goto-today :which-key "today")
+  "nt"  '(org-roam-tag-add   :which-key "tag"))
+\end{verbatim}
+\end{document}

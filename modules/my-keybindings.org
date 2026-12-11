@@ -1,0 +1,653 @@
+#+TITLE: Emacs Keybindings Reference
+#+AUTHOR: Your Name
+#+DATE: 2026-03-25
+#+DESCRIPTION: Full keybindings reference: custom (SPC leader), Evil, Org, and package defaults
+#+STARTUP: overview
+#+OPTIONS: toc:3 num:t ^:nil
+
+
+* Overview
+
+This document consolidates all keybindings in use:
+
+1. *Custom leader bindings* defined in ~my-keybindings.el~ via ~general.el~
+2. *Evil-mode* default bindings
+3. *Emacs built-in* default bindings (active even inside Evil)
+4. *Org-mode* default bindings
+5. *Package-specific* bindings (Consult, Projectile, Magit, etc.)
+
+The leader key is ~SPC~ in Normal/Visual/Insert/Emacs states and ~C-SPC~ globally.
+
+#+BEGIN_QUOTE
+Tip: Use ~SPC h k~ (=helpful-key=) to look up what any key does interactively.
+#+END_QUOTE
+
+* Custom Leader Keybindings (SPC)
+
+Defined in ~my-keybindings.el~ using [[https://github.com/noctuid/general.el][general.el]].
+
+** Buffers (b)
+
+| Key       | Command              | Description                    |
+|-----------+----------------------+--------------------------------|
+| ~SPC b b~ | =switch-to-buffer=   | Switch to an open buffer       |
+| ~SPC b d~ | =kill-current-buffer=| Kill (close) the current buffer|
+| ~SPC b l~ | =ibuffer=            | Open ibuffer list              |
+
+** Files (f)
+
+| Key       | Command             | Description                  |
+|-----------+---------------------+------------------------------|
+| ~SPC f f~ | =find-file=         | Open file picker             |
+| ~SPC f r~ | =recentf-open-files=| Open a recently visited file |
+| ~SPC f s~ | =save-buffer=       | Save current buffer          |
+
+** Windows (w)
+
+| Key       | Command                | Description              |
+|-----------+------------------------+--------------------------|
+| ~SPC w v~ | =split-window-right=   | Split window vertically →|
+| ~SPC w s~ | =split-window-below=   | Split window horizontally↓|
+| ~SPC w d~ | =delete-window=        | Delete current window    |
+| ~SPC w o~ | =delete-other-windows= | Maximise current window  |
+| ~SPC w h~ | =windmove-left=        | Focus window to the left |
+| ~SPC w l~ | =windmove-right=       | Focus window to the right|
+| ~SPC w j~ | =windmove-down=        | Focus window below       |
+| ~SPC w k~ | =windmove-up=          | Focus window above       |
+
+** Org (o)
+
+*** Core Org
+
+| Key       | Command        | Description              |
+|-----------+----------------+--------------------------|
+| ~SPC o a~ | =org-agenda=   | Open the Org agenda      |
+| ~SPC o c~ | =org-capture=  | Open capture dispatcher  |
+| ~SPC o j~ | =org-journal-new-entry= | New journal entry |
+
+*** Daily Log (od)
+
+| Key         | Command / Action                    | Description              |
+|-------------+-------------------------------------+--------------------------|
+| ~SPC o d d~ | =my/open-today=                     | Open today's daily file  |
+| ~SPC o d w~ | =org-capture= template ~"dw"~       | Capture a work block     |
+| ~SPC o d h~ | =org-capture= template ~"dh"~       | Capture a habit entry    |
+| ~SPC o d n~ | =org-capture= template ~"dn"~       | Capture a quick note     |
+
+*** Org-roam (or)
+
+| Key         | Command                      | Description                 |
+|-------------+------------------------------+-----------------------------|
+| ~SPC o r f~ | =org-roam-node-find=         | Find or create a roam node  |
+| ~SPC o r i~ | =org-roam-node-insert=       | Insert a link to a node     |
+| ~SPC o r c~ | =org-roam-capture=           | Capture into roam           |
+| ~SPC o r b~ | =org-roam-buffer-toggle=     | Toggle backlinks buffer     |
+| ~SPC o r d~ | =org-roam-dailies-goto-today=| Open today's roam daily     |
+
+** Search (s)
+
+| Key       | Command           | Description                   |
+|-----------+-------------------+-------------------------------|
+| ~SPC s s~ | =consult-line=    | Search lines in current buffer|
+| ~SPC s f~ | =consult-find=    | Find file by name             |
+| ~SPC s g~ | =consult-grep=    | Grep across project           |
+| ~SPC s r~ | =consult-ripgrep= | Ripgrep across project        |
+
+** Projects (p)
+
+| Key       | Command                       | Description              |
+|-----------+-------------------------------+--------------------------|
+| ~SPC p p~ | =projectile-switch-project=   | Switch to a project      |
+| ~SPC p f~ | =consult-projectile-find-file=| Find file in project     |
+| ~SPC p s~ | =consult-projectile=          | Search project           |
+
+** Toggle (t)
+
+| Key       | Command                 | Description              |
+|-----------+-------------------------+--------------------------|
+| ~SPC t t~ | =consult-theme=         | Switch colour theme      |
+| ~SPC t l~ | =display-line-numbers-mode= | Toggle line numbers  |
+| ~SPC t w~ | =visual-line-mode=      | Toggle word wrap         |
+| ~SPC t f~ | =flycheck-mode=         | Toggle Flycheck linting  |
+
+** Help (h)
+
+| Key       | Command              | Description                    |
+|-----------+----------------------+--------------------------------|
+| ~SPC h f~ | =helpful-callable=   | Describe a function/macro      |
+| ~SPC h v~ | =helpful-variable=   | Describe a variable            |
+| ~SPC h k~ | =helpful-key=        | Describe a keybinding          |
+| ~SPC h m~ | =describe-mode=      | Describe the current major mode|
+
+** Quit (q)
+
+| Key       | Command                       | Description        |
+|-----------+-------------------------------+--------------------|
+| ~SPC q q~ | =save-buffers-kill-terminal=  | Save all and quit  |
+
+* Evil Mode Defaults
+
+Only the most useful bindings are listed. For a complete reference see ~:help index~ in Vim or the [[https://github.com/emacs-evil/evil][evil-mode]] documentation.
+
+** Normal Mode
+
+*** Motion
+
+| Key      | Action                          |
+|----------+---------------------------------|
+| ~h j k l~| Character/line movement         |
+| ~w b e~  | Word forward / back / end       |
+| ~W B E~  | WORD (whitespace-delimited)     |
+| ~0 ^ $~  | Line start / first non-ws / end |
+| ~g g~    | Go to beginning of buffer       |
+| ~G~      | Go to end of buffer             |
+| ~{ }~    | Previous / next blank line      |
+| ~%~      | Jump to matching delimiter      |
+| ~f F t T~| Find character forward/back     |
+| ~; ,~    | Repeat / reverse last f/t       |
+| ~C-u C-d~| Scroll half-page up / down      |
+| ~z t z z z b~ | Scroll current line to top / middle / bottom |
+| ~H M L~  | Jump to top / middle / bottom of visible window |
+| ~* #~    | Search word under cursor fwd/bwd|
+| ~/ ?~    | Search forward / backward       |
+| ~n N~    | Next / previous search match    |
+
+*** Editing
+
+| Key         | Action                               |
+|-------------+--------------------------------------|
+| ~i a~       | Insert before / after cursor         |
+| ~I A~       | Insert at line start / end           |
+| ~o O~       | Open line below / above              |
+| ~r~         | Replace single character             |
+| ~x X~       | Delete char forward / backward       |
+| ~d d~       | Delete (cut) line                    |
+| ~D~         | Delete to end of line                |
+| ~c c~       | Change (delete + insert) line        |
+| ~C~         | Change to end of line                |
+| ~y y~       | Yank (copy) line                     |
+| ~Y~         | Yank to end of line                  |
+| ~p P~       | Paste after / before cursor          |
+| ~u C-r~     | Undo / redo                          |
+| ~. ~        | Repeat last change                   |
+| ~> < ==~    | Indent right / left / auto-indent    |
+| ~g c c~     | Comment / uncomment line (evil-nerd-commenter) |
+| ~g c~       | Comment region (visual)              |
+
+*** Text Objects (used with operators ~d c y v~)
+
+| Key      | Object                         |
+|----------+--------------------------------|
+| ~i w~    | Inner word                     |
+| ~a w~    | A word (with surrounding space)|
+| ~i s~    | Inner sentence                 |
+| ~i p~    | Inner paragraph                |
+| ~i "~    | Inside double quotes           |
+| ~a "~    | Around double quotes           |
+| ~i (~ ~i )~ | Inside parentheses          |
+| ~i {~    | Inside braces                  |
+| ~i [~    | Inside brackets                |
+| ~i t~    | Inside XML/HTML tag            |
+
+** Insert Mode
+
+| Key        | Action                          |
+|------------+---------------------------------|
+| ~ESC~      | Return to Normal mode           |
+| ~C-[~      | Return to Normal mode (terminal)|
+| ~C-o~      | Execute one Normal-mode command |
+| ~C-r "~    | Paste from default register     |
+| ~C-r =~    | Paste expression result         |
+| ~C-n C-p~  | Next / previous completion item |
+| ~C-w~      | Delete word backward            |
+| ~C-u~      | Delete to line start            |
+
+** Visual Mode
+
+| Key      | Action                              |
+|----------+-------------------------------------|
+| ~v~      | Character-wise visual               |
+| ~V~      | Line-wise visual                    |
+| ~C-v~    | Block visual                        |
+| ~o~      | Move to other end of selection      |
+| ~g c~    | Comment selection (evil-nerd-commenter) |
+| ~>~ ~<~  | Indent / de-indent selection        |
+| ~y~      | Yank selection                      |
+| ~d~      | Delete selection                    |
+
+** Ex Commands
+
+| Command              | Action                              |
+|----------------------+-------------------------------------|
+| ~:w~                 | Save file                           |
+| ~:q~                 | Quit window                         |
+| ~:wq~ / ~:x~         | Save and quit                       |
+| ~:q!~                | Quit without saving                 |
+| ~:e <file>~          | Open file                           |
+| ~:vs~ / ~:sp~        | Vertical / horizontal split         |
+| ~:b <name>~          | Switch buffer                       |
+| ~:bd~                | Kill buffer                         |
+| ~:%s/old/new/g~      | Global search and replace           |
+| ~:g/pattern/d~       | Delete all lines matching pattern   |
+| ~:set number~        | Enable line numbers                 |
+| ~:noh~               | Clear search highlight              |
+
+* Emacs Built-in Defaults
+
+These are always available, even in Evil modes (they live in the ~emacs~ state or are prefixed with ~C-~).
+
+** Universal Navigation
+
+| Key         | Command                    | Description                    |
+|-------------+----------------------------+--------------------------------|
+| ~C-x C-f~   | =find-file=                | Open / create file             |
+| ~C-x b~     | =switch-to-buffer=         | Switch buffer                  |
+| ~C-x C-b~   | =list-buffers=             | List open buffers              |
+| ~C-x k~     | =kill-buffer=              | Kill a buffer                  |
+| ~C-x C-s~   | =save-buffer=              | Save current buffer            |
+| ~C-x C-w~   | =write-file=               | Save as (new filename)         |
+| ~C-x C-c~   | =save-buffers-kill-terminal= | Save all and quit            |
+| ~M-x~       | =execute-extended-command= | Run any command by name        |
+| ~C-g~       | =keyboard-quit=            | Cancel current operation       |
+
+** Editing
+
+| Key           | Command                | Description                 |
+|---------------+------------------------+-----------------------------|
+| ~C-SPC~       | =set-mark-command=     | Set / activate mark         |
+| ~C-w~         | =kill-region=          | Cut region                  |
+| ~M-w~         | =kill-ring-save=       | Copy region                 |
+| ~C-y~         | =yank=                 | Paste (yank)                |
+| ~M-y~         | =yank-pop=             | Cycle through kill ring     |
+| ~C-/~ / ~C-_~ | =undo=                 | Undo                        |
+| ~C-x u~       | =undo=                 | Undo (alternate)            |
+| ~C-x C-u~     | =upcase-region=        | UPCASE region               |
+| ~C-x C-l~     | =downcase-region=      | downcase region             |
+| ~M-u M-l M-c~ | (up/down/cap) word     | Case operations on word     |
+| ~M-;~         | =comment-dwim=         | Comment/uncomment           |
+| ~C-x h~       | =mark-whole-buffer=    | Select entire buffer        |
+| ~M-/~         | =dabbrev-expand=       | Dynamic abbreviation expand |
+
+** Search and Replace
+
+| Key       | Command                    | Description                     |
+|-----------+----------------------------+---------------------------------|
+| ~C-s~     | =isearch-forward=          | Incremental search forward      |
+| ~C-r~     | =isearch-backward=         | Incremental search backward     |
+| ~C-M-s~   | =isearch-forward-regexp=   | Regexp search forward           |
+| ~M-%~     | =query-replace=            | Interactive replace             |
+| ~C-M-%~   | =query-replace-regexp=     | Interactive regexp replace      |
+| ~M-s o~   | =occur=                    | Show all matches in a buffer    |
+
+** Buffers and Windows
+
+| Key         | Command                    | Description                  |
+|-------------+----------------------------+------------------------------|
+| ~C-x 2~     | =split-window-below=       | Split horizontally           |
+| ~C-x 3~     | =split-window-right=       | Split vertically             |
+| ~C-x 0~     | =delete-window=            | Delete current window        |
+| ~C-x 1~     | =delete-other-windows=     | Delete all other windows     |
+| ~C-x o~     | =other-window=             | Focus next window            |
+| ~C-x +~     | =balance-windows=          | Equalise window sizes        |
+| ~C-x ^~     | =enlarge-window=           | Increase window height       |
+| ~C-x }~     | =enlarge-window-horizontally= | Increase window width     |
+
+** Help System
+
+| Key        | Command               | Description                    |
+|------------+-----------------------+--------------------------------|
+| ~C-h f~    | =describe-function=   | Describe function              |
+| ~C-h v~    | =describe-variable=   | Describe variable              |
+| ~C-h k~    | =describe-key=        | Describe a key                 |
+| ~C-h m~    | =describe-mode=       | Describe current mode          |
+| ~C-h b~    | =describe-bindings=   | List all bindings in buffer    |
+| ~C-h a~    | =apropos-command=     | Apropos command search         |
+| ~C-h i~    | =info=                | Open Info documentation        |
+| ~C-h C-h~  | =help-for-help=       | Help about the help system     |
+
+* Org-mode Defaults
+
+These are available in ~org-mode~ buffers. In Evil, most require ~C-c~ prefix or are accessible from the Normal state.
+
+** Structure and Visibility
+
+| Key           | Command                      | Description                         |
+|---------------+------------------------------+-------------------------------------|
+| ~TAB~         | =org-cycle=                  | Cycle visibility on heading         |
+| ~S-TAB~       | =org-global-cycle=           | Cycle visibility globally           |
+| ~C-c C-n~     | =org-next-visible-heading=   | Next heading                        |
+| ~C-c C-p~     | =org-previous-visible-heading= | Previous heading                  |
+| ~C-c C-f~     | =org-forward-heading-same-level= | Next same-level heading         |
+| ~C-c C-b~     | =org-backward-heading-same-level= | Previous same-level heading    |
+| ~C-c C-u~     | =outline-up-heading=         | Parent heading                      |
+| ~C-c C-j~     | =org-goto=                   | Jump to heading in buffer           |
+| ~M-h~         | =org-mark-subtree=           | Mark current subtree                |
+
+** Motion
+
+| Key        | Command                    | Description                 |
+|------------+----------------------------+-----------------------------|
+| ~C-c C-n~  | =org-next-visible-heading= | Move to next heading        |
+| ~C-c C-p~  | =org-previous-visible-heading= | Move to prev heading    |
+| ~M-{ M-}~  | Paragraph navigation       | Move between elements       |
+
+** Editing
+
+| Key              | Command                      | Description                        |
+|------------------+------------------------------+------------------------------------|
+| ~M-RET~          | =org-insert-heading=         | Insert new heading at current level|
+| ~C-RET~          | =org-insert-heading-respect-content= | Insert heading after subtree |
+| ~M-S-RET~        | =org-insert-todo-heading=    | Insert TODO heading                |
+| ~M-LEFT M-RIGHT~ | =org-promote/demote-subtree= | Promote / demote subtree           |
+| ~M-UP M-DOWN~    | =org-move-subtree-up/down=   | Move subtree up / down             |
+| ~C-c *~          | =org-toggle-heading=         | Convert line to/from heading       |
+| ~C-c C-w~        | =org-refile=                 | Refile subtree to another file     |
+| ~C-c C-x C-w~    | =org-cut-subtree=            | Cut subtree                        |
+| ~C-c C-x M-w~    | =org-copy-subtree=           | Copy subtree                       |
+
+** TODO and Scheduling
+
+| Key           | Command                 | Description                          |
+|---------------+-------------------------+--------------------------------------|
+| ~C-c C-t~     | =org-todo=              | Cycle TODO state                     |
+| ~S-LEFT/RIGHT~| (state change)          | Cycle TODO state (Shift + arrow)     |
+| ~C-c C-d~     | =org-deadline=          | Set a deadline                       |
+| ~C-c C-s~     | =org-schedule=          | Schedule an item                     |
+| ~C-c ,~       | =org-priority=          | Set priority [A/B/C]                 |
+| ~C-c C-x C-a~ | =org-archive-subtree=   | Archive subtree to archive file      |
+| ~C-c C-x a~   | =org-toggle-archive-tag=| Add/remove :ARCHIVE: tag             |
+| ~C-c /~       | =org-sparse-tree=       | Create sparse tree by criteria       |
+
+** Links
+
+| Key         | Command             | Description                          |
+|-------------+---------------------+--------------------------------------|
+| ~C-c C-l~   | =org-insert-link=   | Insert / edit a link                 |
+| ~C-c C-o~   | =org-open-at-point= | Open link or date at cursor          |
+| ~C-c &~     | (follow back)       | Return from followed link            |
+| ~C-c C-x C-n~ | =org-next-link=   | Go to next link                      |
+| ~C-c C-x C-p~ | =org-previous-link=| Go to previous link                  |
+
+** Tables
+
+| Key           | Command                    | Description                    |
+|---------------+----------------------------+--------------------------------|
+| ~TAB~         | =org-table-next-field=     | Move to next cell (or create)  |
+| ~S-TAB~       | =org-table-previous-field= | Move to previous cell          |
+| ~RET~         | =org-table-next-row=       | Move to next row               |
+| ~C-c C-c~     | =org-table-align=          | Realign table                  |
+| ~M-LEFT/RIGHT~| =org-table-move-column=    | Move column                    |
+| ~M-UP/DOWN~   | =org-table-move-row=       | Move row                       |
+| ~M-S-LEFT~    | =org-table-delete-column=  | Delete column                  |
+| ~M-S-RIGHT~   | =org-table-insert-column=  | Insert column                  |
+| ~M-S-UP~      | =org-table-delete-row=     | Delete row                     |
+| ~M-S-DOWN~    | =org-table-insert-row=     | Insert row                     |
+| ~C-c -~       | =org-table-insert-hline=   | Insert horizontal separator    |
+| ~C-c ^~       | =org-table-sort-lines=     | Sort table rows                |
+| ~C-c C-e~     | =org-export-dispatch=      | Export (e.g. to HTML, PDF)     |
+
+** Clock and Time
+
+| Key             | Command               | Description                    |
+|-----------------+-----------------------+--------------------------------|
+| ~C-c C-x C-i~   | =org-clock-in=        | Clock in to current heading    |
+| ~C-c C-x C-o~   | =org-clock-out=       | Clock out                      |
+| ~C-c C-x C-r~   | =org-clock-report=    | Insert clock report            |
+| ~C-c C-x C-e~   | =org-clock-modify-effort-estimate= | Modify effort   |
+| ~C-c C-y~       | =org-evaluate-time-range= | Compute time difference    |
+
+** Agenda
+
+| Key         | Command                | Description                     |
+|-------------+------------------------+---------------------------------|
+| ~C-c a~     | =org-agenda=           | Open agenda dispatcher          |
+| ~C-c a a~   | (agenda view)          | Weekly/daily agenda             |
+| ~C-c a t~   | (global TODO)          | Global TODO list                |
+| ~C-c a m~   | (match)                | Match tags/props                |
+
+*Inside the agenda buffer:*
+
+| Key   | Action                                |
+|-------+---------------------------------------|
+| ~f b~ | Forward / back one day/week           |
+| ~n p~ | Next / previous item                  |
+| ~t~   | Cycle TODO state of item              |
+| ~s~   | Schedule item                         |
+| ~d~   | Set deadline                          |
+| ~r~   | Rebuild agenda                        |
+| ~x~   | Archive item                          |
+| ~q~   | Quit agenda                           |
+
+* Package Defaults
+
+** Consult
+
+| Key           | Command               | Description                         |
+|---------------+-----------------------+-------------------------------------|
+| ~M-g g~       | =consult-goto-line=   | Go to line                          |
+| ~M-g o~       | =consult-outline=     | Jump to heading (outline)           |
+| ~M-g m~       | =consult-mark=        | Jump to mark                        |
+| ~M-g i~       | =consult-imenu=       | Jump to imenu item                  |
+| ~M-s l~       | =consult-line=        | Live line search in buffer          |
+| ~M-s r~       | =consult-ripgrep=     | Live ripgrep                        |
+| ~C-x b~       | =consult-buffer=      | Enhanced buffer switcher            |
+| ~M-y~         | =consult-yank-pop=    | Kill ring browser                   |
+
+** Embark
+
+| Key     | Command                   | Description                       |
+|---------+---------------------------+-----------------------------------|
+| ~C-.~   | =embark-act=              | Act on thing at point / selection |
+| ~C-;~   | =embark-dwim=             | Default action                    |
+| ~C-h B~ | =embark-bindings=         | Show bindings for context         |
+
+** Vertico / Orderless
+
+These are primarily active inside minibuffer completion.
+
+| Key       | Action                                         |
+|-----------+------------------------------------------------|
+| ~C-n C-p~ | Next / previous candidate                      |
+| ~RET~     | Confirm selection                              |
+| ~TAB~     | Complete to common prefix                      |
+| ~M-RET~   | Use input as-is (force exact match)            |
+| ~C-SPC~   | Toggle candidate marking (with =embark=)       |
+
+** Projectile
+
+| Key             | Command                          | Description                |
+|-----------------+----------------------------------+----------------------------|
+| ~C-c p p~       | =projectile-switch-project=      | Switch project             |
+| ~C-c p f~       | =projectile-find-file=           | Find file in project       |
+| ~C-c p s r~     | =projectile-ripgrep=             | Ripgrep in project         |
+| ~C-c p b~       | =projectile-switch-to-buffer=    | Switch buffer in project   |
+| ~C-c p k~       | =projectile-kill-buffers=        | Kill all project buffers   |
+| ~C-c p c~       | =projectile-compile-project=     | Compile project            |
+| ~C-c p r~       | =projectile-replace=             | Replace in project         |
+| ~C-c p D~       | =projectile-dired=               | Open project root in Dired |
+
+** Flycheck
+
+| Key           | Command                        | Description                  |
+|---------------+--------------------------------+------------------------------|
+| ~C-c ! n~     | =flycheck-next-error=          | Next error                   |
+| ~C-c ! p~     | =flycheck-previous-error=      | Previous error               |
+| ~C-c ! l~     | =flycheck-list-errors=         | List all errors in buffer    |
+| ~C-c ! v~     | =flycheck-verify-setup=        | Verify checker configuration |
+| ~C-c ! ?~     | =flycheck-describe-checker=    | Describe active checker      |
+
+** Magit
+
+Magit is not yet wired into the leader map
+
+| Key         | Command                | Description                       |
+|-------------+------------------------+-----------------------------------|
+| ~C-x g~     | =magit-status=         | Open Magit status (entry point)   |
+| ~C-x M-g~   | =magit-dispatch=       | Magit command dispatcher          |
+
+*Inside the Magit status buffer:*
+
+| Key    | Action                              |
+|--------+-------------------------------------|
+| ~s u~  | Stage / unstage file or hunk        |
+| ~c c~  | Commit with message                 |
+| ~P p~  | Push to upstream                    |
+| ~F p~  | Pull from upstream                  |
+| ~b b~  | Checkout branch                     |
+| ~b c~  | Create and checkout new branch      |
+| ~l l~  | Open git log                        |
+| ~d d~  | Diff working tree                   |
+| ~z z~  | Stash changes                       |
+| ~z p~  | Pop stash                           |
+| ~q~    | Quit / bury Magit buffer            |
+
+** Org-roam
+
+Default bindings (before being overridden by the leader map):
+
+| Key           | Command                         | Description              |
+|---------------+---------------------------------+--------------------------|
+| ~C-c n f~     | =org-roam-node-find=            | Find node                |
+| ~C-c n i~     | =org-roam-node-insert=          | Insert link              |
+| ~C-c n c~     | =org-roam-capture=              | Capture                  |
+| ~C-c n b~     | =org-roam-buffer-toggle=        | Toggle backlinks         |
+| ~C-c n d t~   | =org-roam-dailies-goto-today=   | Today's daily            |
+| ~C-c n d y~   | =org-roam-dailies-goto-yesterday= | Yesterday's daily      |
+| ~C-c n d d~   | =org-roam-dailies-goto-date=    | Choose a date            |
+
+** Org-journal
+
+| Key           | Command                      | Description                |
+|---------------+------------------------------+----------------------------|
+| ~C-c C-j~     | =org-journal-new-entry=      | New journal entry          |
+| ~C-c C-s~     | =org-journal-search=         | Search journal             |
+| ~C-c C-f~     | =org-journal-next-entry=     | Go to next entry file      |
+| ~C-c C-b~     | =org-journal-previous-entry= | Go to previous entry file  |
+
+#+BEGIN_SRC emacs-lisp
+(my/leader-keys
+  "g"   '(:ignore t :which-key "git")
+  "gg"  '(magit-status       :which-key "status")
+  "gl"  '(magit-log-current  :which-key "log")
+  "gb"  '(magit-blame        :which-key "blame")
+  "gd"  '(magit-diff-buffer-file :which-key "diff file")
+  "gf"  '(magit-find-file    :which-key "find at rev")
+  "gB"  '(consult-git-grep   :which-key "grep")
+  "gc"  '(magit-clone        :which-key "clone"))
+#+END_SRC
+
+** Additional Buffer Commands
+
+| Suggested key | Command              | Reason                                     |
+|---------------+----------------------+--------------------------------------------|
+| ~SPC b n~     | =next-buffer=        | Quick navigation without the picker        |
+| ~SPC b p~     | =previous-buffer=    | Symmetric with ~n~                         |
+| SPC b r~     | =revert-buffer=      | Reload file from disk (useful with git)    |
+| ~SPC b s~     | =scratch-buffer=     | Jump to ~*scratch*~                        |
+| ~SPC b R~     | =rename-buffer=      | Rename current buffer                      |
+
+#+BEGIN_SRC emacs-lisp
+(my/leader-keys
+  "bn"  '(next-buffer        :which-key "next")
+  "bp"  '(previous-buffer    :which-key "previous")
+  "br"  '(revert-buffer      :which-key "revert")
+  "bs"  '(scratch-buffer     :which-key "scratch")
+  "bR"  '(rename-buffer      :which-key "rename"))
+#+END_SRC
+
+** Missing Window Management
+
+| Suggested key | Command              | Reason                                     |
+|---------------+----------------------+--------------------------------------------|
+| ~SPC w =~     | =balance-windows=    | Equalise all window sizes at once          |
+| ~SPC w r~     | =winner-redo=        | Redo window layout (requires ~winner-mode~)|
+| ~SPC w u~     | =winner-undo=        | Undo window layout                         |
+| ~SPC w m~     | =maximize-window=    | Temporarily maximise window               |
+
+#+BEGIN_SRC emacs-lisp
+(winner-mode 1) ; add to init.el if not already there
+
+(my/leader-keys
+  "w="  '(balance-windows :which-key "balance")
+  "wu"  '(winner-undo     :which-key "undo layout")
+  "wr"  '(winner-redo     :which-key "redo layout"))
+#+END_SRC
+
+** LSP Prefix
+
+If you use ~lsp-mode~ or ~eglot~, a dedicated prefix saves a lot of ~C-c l~ typing:
+
+#+BEGIN_SRC emacs-lisp
+(my/leader-keys
+  "l"   '(:ignore t :which-key "lsp")
+  "lf"  '(lsp-format-buffer         :which-key "format")
+  "lr"  '(lsp-rename                :which-key "rename")
+  "la"  '(lsp-execute-code-action   :which-key "code action")
+  "ld"  '(lsp-find-definition       :which-key "definition")
+  "lD"  '(lsp-find-references       :which-key "references")
+  "li"  '(lsp-find-implementation   :which-key "implementation")
+  "le"  '(flycheck-list-errors      :which-key "errors")
+  "ls"  '(lsp-ui-doc-show           :which-key "doc"))
+#+END_SRC
+
+** Note-taking Quick Access
+
+Your ~SPC o r~ roam bindings are good, but a ~SPC n~ shorthand for the most-used note commands reduces keystrokes in a note-heavy workflow:
+
+#+BEGIN_SRC emacs-lisp
+(my/leader-keys
+  "n"   '(:ignore t :which-key "notes")
+  "nf"  '(org-roam-node-find    :which-key "find")
+  "ni"  '(org-roam-node-insert  :which-key "insert link")
+  "nd"  '(org-roam-dailies-goto-today :which-key "today")
+  "nt"  '(org-roam-tag-add      :which-key "add tag"))
+#+END_SRC
+
+** Suggested Complete Additions
+
+Summary of all new bindings suggested above:
+
+#+BEGIN_SRC emacs-lisp
+;;; === Suggested additions to my-keybindings.el ===
+
+(my/leader-keys
+  ;; Buffers (extend existing)
+  "bn"  '(next-buffer        :which-key "next")
+  "bp"  '(previous-buffer    :which-key "previous")
+  "br"  '(revert-buffer      :which-key "revert")
+  "bs"  '(scratch-buffer     :which-key "scratch")
+  "bR"  '(rename-buffer      :which-key "rename")
+
+  ;; Git (new prefix)
+  "g"   '(:ignore t          :which-key "git")
+  "gg"  '(magit-status       :which-key "status")
+  "gl"  '(magit-log-current  :which-key "log")
+  "gb"  '(magit-blame        :which-key "blame")
+  "gd"  '(magit-diff-buffer-file :which-key "diff file")
+  "gB"  '(consult-git-grep   :which-key "grep")
+
+  ;; Windows (extend existing)
+  "w="  '(balance-windows    :which-key "balance")
+  "wu"  '(winner-undo        :which-key "undo layout")
+  "wr"  '(winner-redo        :which-key "redo layout")
+
+  ;; LSP (new prefix)
+  "l"   '(:ignore t          :which-key "lsp")
+  "lf"  '(lsp-format-buffer  :which-key "format")
+  "lr"  '(lsp-rename         :which-key "rename")
+  "la"  '(lsp-execute-code-action :which-key "code action")
+  "ld"  '(lsp-find-definition :which-key "definition")
+  "lD"  '(lsp-find-references :which-key "references")
+  "le"  '(flycheck-list-errors :which-key "errors")
+
+  ;; Notes shorthand (new prefix, mirrors SPC o r)
+  "n"   '(:ignore t          :which-key "notes")
+  "nf"  '(org-roam-node-find :which-key "find")
+  "ni"  '(org-roam-node-insert :which-key "insert")
+  "nd"  '(org-roam-dailies-goto-today :which-key "today")
+  "nt"  '(org-roam-tag-add   :which-key "tag"))
+#+END_SRC
+
+# Local Variables:
+# org-hide-leading-stars: t
+# End:
